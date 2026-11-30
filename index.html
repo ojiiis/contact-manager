@@ -1,0 +1,45 @@
+<div style="background: green;padding:20px;width:300px;border-radius: 20px;">
+    <h1>My Contact Manager</h1>
+    <input type="text" id="name" placeholder="Enter name" style="padding:5px;border-radius: 10px;width: 100%;"><br><br>
+    <input type="text" id="email" placeholder="Enter email" style="padding:5px;border-radius: 10px;width: 100%;"><br><br>
+    <button id="btn1">Add contact</button>
+
+    <!-- <div>
+        <span>Ada Obi - ada@example.com</span>
+        <button>Delete</button>
+    </div> -->
+    <div id="contacts">
+
+    </div>
+</div>
+
+
+
+
+
+<script>
+ var fullname = document.getElementById("name");
+ var email = document.getElementById("email");
+function alertName(){
+    var contacts = document.getElementById("contacts");
+    var message = `<div>
+        <span>${fullname.value} - ${email.value}</span>
+        <button class="contact-delect-button">Delete</button>
+    </div>`;
+   // var message = fullname.value + " " +email.value; 
+   contacts.innerHTML = contacts.innerHTML + message;
+   // alert(message) 
+  var delete_contact = document.getElementsByClassName("contact-delect-button");
+  [...delete_contact].forEach(element => {
+    element.addEventListener('click',function(){
+       element.parentElement.remove()
+    })
+  });
+  
+}
+
+//don't touch this code
+  
+   var button1 = document.getElementById("btn1");
+   button1.addEventListener("click",alertName)
+</script>
